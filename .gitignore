@@ -1,0 +1,14 @@
+# Fichiers de travail assistant (locaux uniquement)
+CLAUDE.md
+MEMORY.md
+ERRORS.md
+.claude/
+
+# Artefacts de build et assets de travail locaux
+postdown.zip
+cap*.png
+screenshot-*.png
+STORE_LISTING.md
+
+# macOS
+.DS_Store

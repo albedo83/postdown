@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      width: 268px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      background: #ffffff;
+      color: #0f1419;
+    }
+    .wrap { padding: 16px 16px 14px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .brand img { display: block; border-radius: 6px; }
+    .thanks { margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
+    .sub { margin: 0 0 12px; font-size: 12.5px; line-height: 1.4; color: #536471; }
+    .bmc {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ffa63d 0%, #ff6a00 100%);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255, 106, 0, 0.35);
+    }
+    .bmc:hover { filter: brightness(1.06); }
+    .tip {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid #eff3f4;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #8899a6;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #15202b; color: #e7e9ea; }
+      .sub { color: #8b98a5; }
+      .tip { border-top-color: #2f3b47; color: #71767b; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="icons/icon48.png" width="26" height="26" alt="">
+      <span>Postdown</span>
+    </div>
+    <p class="thanks">Thanks for using Postdown! 🙌</p>
+    <p class="sub">If it saves you time, you can support development with a coffee — it's genuinely appreciated.</p>
+    <a class="bmc" href="https://www.buymeacoffee.com/sseignier" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+    <p class="tip">Tip: open long posts &amp; Articles fully before clicking Save, so the whole text is captured.</p>
+  </div>
+</body>
+</html>
