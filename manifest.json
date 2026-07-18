@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Postdown",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Save any X post or Article as a clean Markdown file, with images, in one click.",
   "action": {
     "default_popup": "popup.html",

@@ -1,8 +1,12 @@
-// Postdown — service worker. Deux rôles :
-//   - fetch : va chercher les données structurées publiques d'un tweet (endpoint syndication) ;
-//   - write : télécharge le .md + chaque image en pleine résolution dans un dossier par article
-//     (<slug>/) → une unité autonome à glisser dans un coffre Obsidian (liens relatifs).
+// Postdown — service worker. Two jobs only:
+//   - fetch: retrieve a post's public embed data (the endpoint that powers embedded
+//     tweets on external sites — no authentication involved);
+//   - write: download the Markdown file plus each image, full resolution, into one
+//     folder per saved item (<slug>/) — a self-contained unit ready to drop into an
+//     Obsidian vault (the note links its images with relative paths).
+// All document building happens in content.js.
 
+// Token expected by the embed endpoint (same derivation X's widgets use).
 function tweetToken(id) {
   return (Number(id) / 1e15 * Math.PI).toString(36).replace(/(0+|\.)/g, '');
 }
@@ -14,8 +18,8 @@ async function fetchTweet(id) {
   return res.json();
 }
 
-// overwrite : re-sauver le même article écrase ses fichiers au lieu de créer des doublons
-// (évite le décalage note↔images « image-1 (1).jpg »).
+// "overwrite" keeps re-saves idempotent: saving the same item twice replaces its files
+// instead of creating "image-1 (1).jpg" copies that would break the note's links.
 async function writeFiles(doc) {
   const folder = `${doc.slug}/`;
   const mdUrl = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(doc.markdown);
@@ -32,5 +36,5 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       : null;
   if (!job) return;
   job.then(sendResponse).catch((e) => { console.error('[Postdown]', e); sendResponse({ ok: false, error: String(e) }); });
-  return true; // réponse asynchrone
+  return true; // async response
 });
